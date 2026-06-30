@@ -1,26 +1,475 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@400;600;700&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html{
+    scroll-behavior:smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f1115;
+    color:white;
+    overflow-x:hidden;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Background */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#30343f 0%,#0f1115 65%);
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+    radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:28px 28px;
+    z-index:-1;
+}
+
+/* Main */
+
+main{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+/* Card */
+
+.card{
+    width:min(900px,95%);
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:30px;
+    padding:60px;
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.45);
+}
+
+/* Title */
+
+.title{
+    font-size:3rem;
+    font-weight:700;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    color:#d7d7d7;
+    text-align:center;
+    line-height:1.8;
+}
+
+/* Handwriting */
+
+.hand{
+    font-family:'Caveat',cursive;
+    font-size:2rem;
+}
+
+/* Button */
+
+.button{
+    margin-top:40px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    padding:18px 38px;
+
+    border:none;
+    border-radius:999px;
+
+    background:white;
+    color:#111;
+
+    cursor:pointer;
+
+    font-size:1rem;
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 15px 40px rgba(255,255,255,.18);
+
+}
+
+/* Floating */
+
+.float{
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%,100%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+/* Fade */
+
+.fade{
+
+animation:fade .8s ease;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* Scrapbook */
+
+.scrapbook{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+padding:40px;
+
+}
+
+.book{
+
+width:min(900px,95%);
+
+background:#efe5cf;
+
+border-radius:18px;
+
+padding:45px;
+
+color:#333;
+
+box-shadow:
+
+0 30px 80px rgba(0,0,0,.45);
+
+position:relative;
+
+}
+
+/* paper */
+
+.book::before{
+
+content:"";
+
+position:absolute;
+
+top:18px;
+
+bottom:18px;
+
+left:18px;
+
+right:18px;
+
+border:2px dashed rgba(0,0,0,.08);
+
+border-radius:12px;
+
+pointer-events:none;
+
+}
+
+/* polaroid */
+
+.photo{
+
+width:320px;
+
+background:white;
+
+padding:12px;
+
+margin:auto;
+
+border-radius:6px;
+
+box-shadow:
+
+0 10px 30px rgba(0,0,0,.18);
+
+transform:rotate(-2deg);
+
+transition:.3s;
+
+}
+
+.photo:hover{
+
+transform:rotate(0deg) scale(1.03);
+
+}
+
+.photo img{
+
+width:100%;
+
+border-radius:4px;
+
+display:block;
+
+}
+
+/* Caption */
+
+.caption{
+
+margin-top:18px;
+
+font-family:'Caveat',cursive;
+
+font-size:2rem;
+
+text-align:center;
+
+}
+
+/* Buttons */
+
+.actions{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:40px;
+
+}
+
+.scrap-btn{
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:999px;
+
+background:#111;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.scrap-btn:hover{
+
+transform:translateY(-3px);
+
+}
+
+/* Quiz */
+
+.option{
+
+width:100%;
+
+padding:18px;
+
+margin-top:15px;
+
+border-radius:15px;
+
+border:2px solid rgba(255,255,255,.08);
+
+background:#1d2027;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.option:hover{
+
+background:#2b2f38;
+
+transform:translateX(5px);
+
+}
+
+/* Progress */
+
+.progress{
+
+height:10px;
+
+background:#2f3238;
+
+border-radius:999px;
+
+overflow:hidden;
+
+margin:30px 0;
+
+}
+
+.progress span{
+
+display:block;
+
+height:100%;
+
+width:0%;
+
+background:white;
+
+}
+
+/* Letter */
+
+.letter{
+
+background:#f8f2df;
+
+color:#333;
+
+padding:50px;
+
+border-radius:20px;
+
+line-height:2;
+
+font-size:1.1rem;
+
+box-shadow:
+
+0 25px 60px rgba(0,0,0,.35);
+
+}
+
+/* Ending */
+
+.end-title{
+
+font-size:4rem;
+
+font-weight:700;
+
+text-align:center;
+
+}
+
+.end-sub{
+
+margin-top:20px;
+
+text-align:center;
+
+font-size:1.2rem;
+
+color:#ddd;
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.card{
+
+padding:35px 25px;
+
+}
+
+.title{
+
+font-size:2rem;
+
+}
+
+.subtitle{
+
+font-size:1rem;
+
+}
+
+.photo{
+
+width:100%;
+
+}
+
+.book{
+
+padding:25px;
+
+}
+
+.actions{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.scrap-btn{
+
+width:100%;
+
+}
+
 }
